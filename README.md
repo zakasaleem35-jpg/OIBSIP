@@ -2,7 +2,7 @@
 
 **Intern:** Zaka Saleem Hamdani
 **Track:** Web Development & Designing
-**Progress:** Level 1 ✅ completed · Level 2 🚧 in progress (2 of 4 tasks)
+**Progress:** Level 1 ✅ completed · Level 2 🚧 in progress (3 of 4 tasks)
 
 This repository contains all my task submissions for the Oasis Infobyte internship.
 
@@ -20,7 +20,7 @@ This repository contains all my task submissions for the Oasis Infobyte internsh
 |---|---|---|---|
 | 1 | Calculator | HTML5, CSS3, JavaScript | [WebDev-L2-Calculator](./WebDev-L2-Calculator) |
 | 2 | Tribute Page | HTML5, CSS3 | [WebDev-L2-TributePage](./WebDev-L2-TributePage) |
-| 3 | To-Do App | HTML5, CSS3, JavaScript | *Coming soon* |
+| 3 | To-Do App | HTML5, CSS3, JavaScript | [WebDev-L2-TodoApp](./WebDev-L2-TodoApp) |
 | 4 | Login Authentication System | HTML5, CSS3, JavaScript | *Coming soon* |
 
 Each folder contains the source code, a README with the feature checklist, and screenshots.

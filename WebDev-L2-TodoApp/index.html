@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App | Zaka Saleem Hamdani</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <!-- ===== Header ===== -->
+        <header class="app-header">
+            <h1>My Tasks</h1>
+            <p class="subtitle">Add, complete, edit and delete your daily tasks. They are saved in your browser.</p>
+        </header>
+
+        <!-- ===== Add task form ===== -->
+        <form id="taskForm" class="task-form" novalidate>
+            <label for="taskInput" class="visually-hidden">New task</label>
+            <input
+                type="text"
+                id="taskInput"
+                class="task-input"
+                placeholder="What do you need to do?"
+                maxlength="120"
+                autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <!-- ===== Lists ===== -->
+        <div class="lists">
+            <section class="list-card" aria-labelledby="pendingTitle">
+                <div class="list-header">
+                    <h2 id="pendingTitle">Pending</h2>
+                    <span class="count" id="pendingCount">0 pending</span>
+                </div>
+                <ul id="pendingList" class="task-list"></ul>
+                <p id="pendingEmpty" class="empty">🎉 Nothing pending. Add a task above to get started.</p>
+            </section>
+
+            <section class="list-card" aria-labelledby="completedTitle">
+                <div class="list-header">
+                    <h2 id="completedTitle">Completed</h2>
+                    <span class="count count-done" id="completedCount">0 completed</span>
+                </div>
+                <ul id="completedList" class="task-list"></ul>
+                <p id="completedEmpty" class="empty">No completed tasks yet. Tick a task when you finish it.</p>
+            </section>
+        </div>
+
+    </main>
+
+    <p class="credit">Built by Zaka Saleem Hamdani · Oasis Infobyte Internship</p>
+
+    <script src="script.js"></script>
+</body>
+</html>

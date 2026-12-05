@@ -1,0 +1,242 @@
+/* =========================================================
+   To-Do App
+   Oasis Infobyte · Web Development · Level 2 · Task 3
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --bg:       #f1f5f9;
+  --card:     #ffffff;
+  --ink:      #0f172a;
+  --muted:    #64748b;
+  --border:   #e2e8f0;
+  --primary:  #6366f1;   /* indigo */
+  --primary-d:#4f46e5;
+  --done:     #10b981;   /* green */
+  --danger:   #ef4444;   /* red */
+  --radius:   14px;
+  --font: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 48px 16px 24px;
+}
+
+/* Hides a label visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Layout ---------- */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.app-header { text-align: center; margin-bottom: 28px; }
+.app-header h1 { font-size: 2.2rem; font-weight: 700; }
+.subtitle { color: var(--muted); }
+
+/* ---------- 4. Add task form ---------- */
+.task-form {
+  display: flex;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.task-input {
+  flex: 1;
+  font: inherit;
+  font-size: 1rem;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.task-input:focus { border-color: var(--primary); }
+.task-input.invalid { border-color: var(--danger); }
+
+.form-error {
+  max-width: 640px;
+  min-height: 1.4em;           /* reserve space so the layout does not jump */
+  margin: 8px auto 24px;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  padding: 0 24px;
+  color: #fff;
+  background: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-d); }
+
+.btn-small {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.btn-small:hover { background: var(--border); }
+.btn-delete:hover { background: #fee2e2; color: var(--danger); }
+.btn-save { background: var(--primary); color: #fff; }
+.btn-save:hover { background: var(--primary-d); }
+
+/* ---------- 6. List cards ---------- */
+.lists {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.list-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.list-header h2 { font-size: 1.2rem; }
+
+.count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: var(--primary-d);
+}
+.count-done { background: #d1fae5; color: #047857; }
+
+/* ---------- 7. Task items ---------- */
+.task-list { list-style: none; }
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  animation: fadeIn 0.25s ease;
+}
+.task:first-child { border-top: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-check {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--done);     /* colours the native checkbox */
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-body { flex: 1; min-width: 0; }
+
+.task-text {
+  display: block;
+  font-weight: 500;
+  word-break: break-word;
+}
+.task-time {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.task.completed .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Inline edit field */
+.edit-input {
+  width: 100%;
+  font: inherit;
+  padding: 6px 10px;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  outline: none;
+}
+
+/* ---------- 8. Empty state ---------- */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px 12px;
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.empty[hidden] { display: none; }
+
+/* ---------- 9. Credit ---------- */
+.credit {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- 10. Responsive ---------- */
+@media (max-width: 760px) {
+  .lists { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  body { padding-top: 28px; }
+  .app-header h1 { font-size: 1.8rem; }
+  .task-form { flex-direction: column; }
+  .btn-primary { padding: 14px; }
+  .task { flex-wrap: wrap; }
+  .task-actions { width: 100%; padding-left: 32px; }
+}

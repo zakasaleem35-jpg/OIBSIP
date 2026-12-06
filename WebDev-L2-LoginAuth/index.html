@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SecureAuth</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-card">
+        <div class="brand">🔐 SecureAuth</div>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Log in to open your dashboard.</p>
+
+        <!-- Info message (e.g. after registering or logging out) -->
+        <p id="notice" class="notice" role="status" hidden></p>
+
+        <form id="loginForm" novalidate>
+            <div class="field">
+                <label for="identifier">Username or email</label>
+                <input type="text" id="identifier" autocomplete="username" placeholder="e.g. zaka or zaka@example.com">
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" autocomplete="current-password" placeholder="Your password">
+                    <button type="button" class="toggle-password" data-target="password" aria-label="Show password">Show</button>
+                </div>
+            </div>
+
+            <!-- Error message -->
+            <p id="formError" class="form-error" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Login</button>
+        </form>
+
+        <p class="switch">Don't have an account? <a href="reg.html">Register</a></p>
+    </main>
+
+    <p class="credit">Built by Zaka Saleem Hamdani · Oasis Infobyte Internship</p>
+
+    <script src="auth.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

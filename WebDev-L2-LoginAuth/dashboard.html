@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SecureAuth</title>
+
+    <!-- Hide the page until the session check passes, so it never flashes for logged-out visitors -->
+    <style>body { visibility: hidden; }</style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+        <div class="brand">🔐 SecureAuth</div>
+        <button type="button" id="logoutBtn" class="btn btn-outline">Logout</button>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <p class="badge">Protected page</p>
+            <h1>Welcome, <span id="userName">user</span> 👋</h1>
+            <p class="subtitle">You can only see this page because you are logged in.</p>
+        </section>
+
+        <!-- ===== Account details ===== -->
+        <section class="cards">
+            <article class="info-card">
+                <h2>Account</h2>
+                <dl>
+                    <dt>Username</dt><dd id="infoUsername">—</dd>
+                    <dt>Email</dt><dd id="infoEmail">—</dd>
+                    <dt>Member since</dt><dd id="infoCreated">—</dd>
+                    <dt>Logged in at</dt><dd id="infoLogin">—</dd>
+                </dl>
+            </article>
+
+            <article class="info-card">
+                <h2>How your password is stored</h2>
+                <p class="muted">
+                    Your password is never saved as plain text. It is combined with a random
+                    salt and hashed with SHA-256. Only the hash below is stored.
+                </p>
+                <dl>
+                    <dt>Salt</dt><dd class="mono" id="infoSalt">—</dd>
+                    <dt>SHA-256 hash</dt><dd class="mono" id="infoHash">—</dd>
+                </dl>
+            </article>
+        </section>
+    </main>
+
+    <p class="credit">Built by Zaka Saleem Hamdani · Oasis Infobyte Internship</p>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
